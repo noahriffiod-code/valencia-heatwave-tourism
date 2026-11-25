@@ -105,9 +105,15 @@ rm(k)
 # 5. Tourist spending
 # ---------------------------------------------------------------------------
 # Daily spending in the city of Valencia, 2024 (same Turisme CV report):
-# foreign tourists p. 4, domestic tourists p. 6 (EUR per person per day).
-params$spend_abroad <- 153.6
-params$spend_spain  <- 84.3
+# foreign tourists p. 4, domestic tourists p. 6 (EUR per person per day):
+# 153.6 and 84.3 EUR of 2024, converted to 2026 euros with the Spanish
+# consumer price index (INE, base 2025 = 100): annual mean 97.4 in 2024;
+# 103.53 in 2026, i.e. the 2025 level raised by the mean annual rate of
+# January-October 2026 (3.53%).
+params$cpi <- c("2024" = 97.4, "2026" = 103.53)
+to_eur2026 <- function(x, year) x * params$cpi[["2026"]] / params$cpi[[as.character(year)]]
+params$spend_abroad <- to_eur2026(153.6, 2024)
+params$spend_spain  <- to_eur2026(84.3, 2024)
 spend_per_night <- function(share_abroad)
   share_abroad * params$spend_abroad + (1 - share_abroad) * params$spend_spain
 

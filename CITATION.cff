@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 type: software
 title: "Tourism cost of the 2026 heatwaves in Valencia attributable to climate change"
-abstract: "Code and data for the tourism section of 'Attributing the economic cost of the summer 2026 heat waves in València to climate change'."
+abstract: "Code and data for the tourism section of 'Attributing the economic cost of the summer 2026 heatwaves in Valencia to climate change'."
 authors:
   - family-names: Riffiod
     given-names: Noah

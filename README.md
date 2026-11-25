@@ -1,7 +1,7 @@
 # Tourism cost of the 2026 heatwaves in Valencia attributable to climate change
 
 Code and data for the tourism section of *Attributing the economic cost of
-the summer 2026 heat waves in València to climate change*, by N. Riffiod,
+the summer 2026 heatwaves in Valencia to climate change*, by N. Riffiod,
 A. G. Fernández-Garza, D. Ávila-Velásquez, E. Gielen and M. Pulido-Velazquez
 (2026).
 
@@ -40,29 +40,30 @@ place, valued at the full spending per night. Channel 1 counts the lower
 spending of the tourists who did come, and is applied only to observed
 nights. The two channels therefore apply to different nights and are
 added. The cross term (lost nights times the lower spending per night) is
-left out; it is about 0.08 million EUR.
+left out; it is about 0.09 million EUR.
 
 The decomposition holds if Heymann's coefficient measures spending per
 tourist. It is estimated on total card spending per day, which may also
 reflect fewer tourists present on hot days; to that extent the two
 channels overlap. This overlap is not tested. Channel 1 is 3% of the total,
-so the overlap is at most 1.1 million EUR.
+so the overlap is at most 1.2 million EUR.
 
-## Main results (central estimate, EUR)
+## Main results (central estimate, EUR of 2026)
 
 | Wave | Dates | Spending | Nights | Total |
 |---|---|---:|---:|---:|
-| 1 | 20-27 Jun | 159,412 | 8,195,317 | 8,354,728 |
-| 2 | 2-24 Jul | 444,842 | 17,109,769 | 17,554,611 |
-| 3 | 28 Jul-20 Aug | 506,236 | 14,642,558 | 15,148,794 |
-| Sum over waves | | 1,110,490 | 39,947,643 | 41,058,133 |
-| All waves shifted together | | 1,110,490 | 39,541,436 | 40,651,926 |
+| 1 | 20-27 Jun | 169,445 | 8,711,100 | 8,880,544 |
+| 2 | 2-24 Jul | 472,838 | 18,186,595 | 18,659,434 |
+| 3 | 28 Jul-20 Aug | 538,097 | 15,564,107 | 16,102,203 |
+| Sum over waves | | 1,180,380 | 42,461,802 | 43,642,181 |
+| All waves shifted together | | 1,180,380 | 42,030,030 | 43,210,409 |
 
-The figure reported in the article is the sum over waves, 41.1 million EUR.
-Low / high bound of the attributable warming (sum over waves): 19.3 / 70.3
+The figure reported in the article is the sum over waves, 43.6 million EUR.
+Low / high bound of the attributable warming (sum over waves): 20.6 / 74.7
 million EUR. With the dew point held fixed instead of relative humidity:
-17.0 million EUR. With the aggregate spending coefficient of 0.12%, channel 1
-is 1.03 million EUR instead of 1.11. All these values are printed by
+18.1 million EUR. With the aggregate spending coefficient of 0.12%, channel 1
+is 1.09 million EUR instead of 1.18. Spending of 2024 is converted to 2026
+euros with the Spanish consumer price index of the INE (`R/parameters.R`). All these values are printed by
 `scripts/03_total.R`; Table 9 of the article is printed by
 `scripts/02_channel2_tci.R`. Waves 2 and 3 share July and the channel 2 loss
 is not linear in the TCI, so the sum over waves differs slightly from the
@@ -137,12 +138,12 @@ elasticity (Barrutiabengoa et al. 2024).
 
 - Attributable warming applied to heatwave days only; other days unchanged.
 - Relative humidity held fixed in the counterfactual (dew point fixed as a
-  variant, which lowers channel 2 from 39.9 to 15.9 million EUR).
+  variant, which lowers channel 2 from 42.5 to 16.9 million EUR).
 - Monthly TCI taken as the mean of daily TCI.
 - Monthly nights spread evenly over the days of the month.
 - Hotel shares of the province of Valencia (2024) used to scale INE hotel
   nights to all types of accommodation in the city.
-- Daily spending of 2024 applied to summer 2026.
+- Daily spending of 2024, converted to 2026 euros, applied to summer 2026.
 - Cloud cover averaged over 09:00-21:00 local time (daytime conditions).
 - Dew point from temperature and relative humidity with the Magnus formula
   (Alduchov and Eskridge 1996).
