@@ -74,6 +74,14 @@ data/                             inputs (see below)
 output/                           results (created by the scripts)
 ```
 
+## Figures of the paper
+
+Figures 3 and 4 of the paper combine the four channels. They are drawn by
+`scripts/03_figures.R` of the
+[mortality repository](https://github.com/noahriffiod-code/valencia-heatwave-mortality),
+which reads `output/tourism_total_by_wave.csv` of this repository (clone the four repositories
+side by side and run this one first).
+
 ## Data
 
 | File | Content | Source |
